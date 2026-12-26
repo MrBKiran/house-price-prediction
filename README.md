@@ -13,7 +13,7 @@ The data is historical, so it is not a valuation of a home today.
 The models are trained on the past and tested on the future: 2006 to 2008 to train, 2009 to size the range, and 2010 to test.
 
 ```mermaid
-flowchart LR
+flowchart TD
     txt[("AmesHousing.txt")] --> features["features.py<br/>clean, derive ages"]
     features --> fit["fit.py<br/>median, Ridge, CatBoost"]
     fit --> interval["interval.py<br/>range from 2009 errors"]
