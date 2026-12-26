@@ -43,3 +43,13 @@ Full run record: `reports/metrics.json`.
 ## Limitations
 
 Historical US dollars for one city, 2006-2010. Not a current valuation. The 2010 data covers only part of the year, and scenario edits are associations.
+
+## Web page
+
+`docs/` is a static page. It runs the Ridge regression model in the browser, with its own 90% range calibrated on 2009 sales.
+
+```
+python -m http.server -d docs
+```
+
+Then open http://localhost:8000. To refresh the page's data, install `requirements-dev.txt` and run `python -m house.export` with `PYTHONPATH=src`. `tests/test_site.py` checks the page against the Python code and needs Node.
