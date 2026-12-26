@@ -1,0 +1,200 @@
+{
+  "rows": {
+    "train_2006_2008": 1938,
+    "calibrate_2009": 648,
+    "test_2010": 341,
+    "flagged_dates": 3
+  },
+  "test_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "repeat_properties": 0,
+  "cv_mae_usd": {
+    "median": 55960.70314819382,
+    "ridge": 15939.292203461235,
+    "catboost": 14508.729551252196
+  },
+  "chosen": "catboost",
+  "test": {
+    "median": {
+      "mae_usd": 52363.53956680853,
+      "rmsle": 0.415027092282093
+    },
+    "ridge": {
+      "mae_usd": 14927.612694763806,
+      "rmsle": 0.1497154272075289
+    },
+    "catboost": {
+      "mae_usd": 14653.170472811928,
+      "rmsle": 0.15153685304898135
+    }
+  },
+  "interval": {
+    "nominal": 0.9,
+    "radius_usd": 32506.775960967003,
+    "mean_width_usd": 65013.551921934006,
+    "coverage_2010": 0.8973607038123167
+  },
+  "by_price_quintile": {
+    "Q1 (cheapest)": {
+      "homes": 69,
+      "mae_usd": 14920.881389176131,
+      "coverage": 0.855072463768116
+    },
+    "Q2": {
+      "homes": 68,
+      "mae_usd": 8750.49980822023,
+      "coverage": 0.9852941176470589
+    },
+    "Q3": {
+      "homes": 68,
+      "mae_usd": 12680.813660656862,
+      "coverage": 0.9411764705882353
+    },
+    "Q4": {
+      "homes": 68,
+      "mae_usd": 13719.233648679787,
+      "coverage": 0.9411764705882353
+    },
+    "Q5": {
+      "homes": 68,
+      "mae_usd": 23190.48693208598,
+      "coverage": 0.7647058823529411
+    }
+  },
+  "by_neighborhood": {
+    "Blmngtn": {
+      "homes": 2,
+      "mae_usd": 4348.71934305325,
+      "coverage": 1.0
+    },
+    "Blueste": {
+      "homes": 2,
+      "mae_usd": 11066.00725678161,
+      "coverage": 1.0
+    },
+    "BrDale": {
+      "homes": 3,
+      "mae_usd": 6184.333701022071,
+      "coverage": 1.0
+    },
+    "BrkSide": {
+      "homes": 11,
+      "mae_usd": 7743.811089117514,
+      "coverage": 1.0
+    },
+    "ClearCr": {
+      "homes": 8,
+      "mae_usd": 12063.514618555602,
+      "coverage": 0.875
+    },
+    "CollgCr": {
+      "homes": 21,
+      "mae_usd": 10106.707845471223,
+      "coverage": 1.0
+    },
+    "Crawfor": {
+      "homes": 7,
+      "mae_usd": 23662.900085247908,
+      "coverage": 0.5714285714285714
+    },
+    "Edwards": {
+      "homes": 23,
+      "mae_usd": 18679.84442939085,
+      "coverage": 0.8260869565217391
+    },
+    "Gilbert": {
+      "homes": 15,
+      "mae_usd": 14070.637658311303,
+      "coverage": 0.9333333333333333
+    },
+    "Greens": {
+      "homes": 2,
+      "mae_usd": 10951.620417899117,
+      "coverage": 1.0
+    },
+    "IDOTRR": {
+      "homes": 9,
+      "mae_usd": 19387.74397036011,
+      "coverage": 0.7777777777777778
+    },
+    "MeadowV": {
+      "homes": 7,
+      "mae_usd": 7008.741439837896,
+      "coverage": 1.0
+    },
+    "Mitchel": {
+      "homes": 17,
+      "mae_usd": 12912.764509011007,
+      "coverage": 0.9411764705882353
+    },
+    "NAmes": {
+      "homes": 58,
+      "mae_usd": 12773.463184671895,
+      "coverage": 0.9310344827586207
+    },
+    "NPkVill": {
+      "homes": 4,
+      "mae_usd": 4503.9419027045915,
+      "coverage": 1.0
+    },
+    "NWAmes": {
+      "homes": 11,
+      "mae_usd": 14521.779403031518,
+      "coverage": 0.9090909090909091
+    },
+    "NoRidge": {
+      "homes": 10,
+      "mae_usd": 26907.568996706203,
+      "coverage": 0.7
+    },
+    "NridgHt": {
+      "homes": 15,
+      "mae_usd": 27630.34496314916,
+      "coverage": 0.8
+    },
+    "OldTown": {
+      "homes": 29,
+      "mae_usd": 12331.192090636841,
+      "coverage": 0.896551724137931
+    },
+    "SWISU": {
+      "homes": 11,
+      "mae_usd": 12625.06943612916,
+      "coverage": 1.0
+    },
+    "Sawyer": {
+      "homes": 23,
+      "mae_usd": 12619.371362509575,
+      "coverage": 0.9130434782608695
+    },
+    "SawyerW": {
+      "homes": 18,
+      "mae_usd": 17406.039029720014,
+      "coverage": 0.7777777777777778
+    },
+    "Somerst": {
+      "homes": 21,
+      "mae_usd": 14111.282951430218,
+      "coverage": 0.9523809523809523
+    },
+    "StoneBr": {
+      "homes": 6,
+      "mae_usd": 31276.74114197682,
+      "coverage": 0.6666666666666666
+    },
+    "Timber": {
+      "homes": 8,
+      "mae_usd": 11991.415661764062,
+      "coverage": 1.0
+    }
+  },
+  "latency_ms_p95_single_home": 8.428989999356418,
+  "device": "CPU, Python 3.11.9"
+}
