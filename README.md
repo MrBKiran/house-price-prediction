@@ -2,7 +2,38 @@
 
 **Live page:** https://mrbkiran.github.io/house-price-prediction/
 
-Estimate historical Ames sale prices with an uncertainty interval and compare two scenarios.
+## What it does
+
+This project estimates what a home in Ames, Iowa would have sold for between 2006 and 2010, from details such as neighbourhood, living area, quality and age. It gives a 90% range around the estimate, and lets you compare two versions of a home.
+
+The data is historical, so it is not a valuation of a home today.
+
+## Architecture
+
+The models are trained on the past and tested on the future: 2006 to 2008 to train, 2009 to size the range, and 2010 to test.
+
+```mermaid
+flowchart LR
+    txt[("AmesHousing.txt")] --> features["features.py<br/>clean, derive ages"]
+    features --> fit["fit.py<br/>median, Ridge, CatBoost"]
+    fit --> interval["interval.py<br/>range from 2009 errors"]
+    interval --> model[("artifacts/model.joblib")]
+    model --> scenario["scenario.py<br/>price one home"]
+    scenario --> app["Streamlit app"]
+    features --> export["export.py<br/>fit Ridge"]
+    export --> json[("docs/data.json")]
+    json --> page["Web page<br/>model.js prices in the browser"]
+```
+
+| File | What it does |
+|---|---|
+| `src/house/features.py` | Loads the table and drops facts that are only known at or after a sale |
+| `src/house/fit.py` | Compares three models on time-ordered folds and reports on 2010 |
+| `src/house/interval.py` | Split-conformal range: the error size that covers 90% of 2009 homes |
+| `src/house/scenario.py` | Prices a home and warns when an input is outside the training data |
+| `src/house/export.py` | Writes the Ridge model's numbers for the web page |
+| `app/streamlit_app.py` | Compare two scenarios |
+| `docs/` | The web page: the same Ridge formula in JavaScript |
 
 ## Setup (Windows PowerShell, Python 3.11)
 
@@ -20,10 +51,6 @@ Tests run offline on generated examples and need no account.
 ## Data
 
 Download [AmesHousing.txt](https://jse.amstat.org/v19n3/decock/AmesHousing.txt) (De Cock, Journal of Statistics Education 19(3)) to `data/raw/AmesHousing.txt`.
-
-## How it works
-
-`CSV or table -> src/house/ (validate, features, model, evaluate) -> app/streamlit_app.py`
 
 ## Results
 
